@@ -175,7 +175,7 @@
     .modal-header-pad { padding: 0 25px 16px; }
     .modal-window h2 {
       font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic; font-size: 19px; font-weight: 700;
+      font-style: italic; font-size: 20px; font-weight: 700;
       color: #18353d; padding-right: 40px;
     }
     .id-card-box {
@@ -482,7 +482,8 @@
       <div class="modal-header-pad">
         <h2>Сканирование QR</h2>
         <p id="scan-spot-name" style="margin-top:6px; font-size:15px; font-weight:700; color:#18353d;"></p>
-        <p style="margin-top:8px; font-size:14px; line-height:1.55; color:#475569;">Для отметки в отдельных локациях вам будет нужно купить что-либо в заведениях — участниках нашего проекта и отсканировать QR-код с кассового чека, расположенный под итоговой суммой расчёта.</p>
+        <p id="scan-help-text" style="margin-top:8px; font-size:14px; line-height:1.55; color:#475569;">Для отметки в отдельных локациях вам будет нужно купить что-либо в заведениях — участниках нашего проекта и отсканировать QR-код с кассового чека, расположенный под итоговой суммой расчёта.</p>
+
         <button type="button" class="action-btn" id="btn-start-scan" onclick="startQrCamera()" style="width:100%; justify-content:center; margin-top:16px; padding:12px 18px; font-size:15px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
           <span>Включить сканер</span>
@@ -881,6 +882,7 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
       activeCheckinIdx = parseInt(idx, 10);
       const titleEl = document.querySelector(`#place-${activeCheckinIdx} .place-title span:last-child`);
       document.getElementById('scan-spot-name').textContent = titleEl ? titleEl.textContent : `Локация №${activeCheckinIdx}`;
+      document.getElementById('scan-help-text').style.display = 'block';
       document.getElementById('qr-reader-box').style.display = 'none';
       document.getElementById('btn-start-scan').style.display = 'flex';
       document.getElementById('scan-status-msg').textContent = '';
@@ -891,6 +893,7 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
       const box = document.getElementById('qr-reader-box');
       const btn = document.getElementById('btn-start-scan');
       const status = document.getElementById('scan-status-msg');
+      document.getElementById('scan-help-text').style.display = 'none';
       btn.style.display = 'none';
       box.style.display = 'block';
       status.textContent = '📡 Запуск камеры...';
