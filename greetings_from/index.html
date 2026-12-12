@@ -530,8 +530,41 @@
 
 
     /* === БЛОК 6: ЛОГИКА РЕНДЕРА И УПРАВЛЕНИЯ === */
+    const API_URL = 'https://' + 'script.google.' + 'com/macros/s/AKfycbxnkzqX_7bNQL9yoaOBjRQTdJVn0aTc_PJwyF_BjT7wiW8Yoof18IXVxhhrYg6vwKUd/exec';
+
+    // Правила проверки для каждой карточки (1..18)
+    const CHECKIN_RULES = {
+      1: { type: 'geo', lat: 54.940352, lon: 73.382167, radius: 250 }, // Впишите сюда координаты дома для теста (lat, lon) и радиус в метрах
+      2: { type: 'receipt', fn: '*', minDate: '20260101' }            // Впишите 16-значный номер ФН из чека вместо '*' для строгой привязки к кассе
+    };
+
     function safeGet(k, def) { try { return localStorage.getItem(k) || def; } catch (e) { return def; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function sendCheckinToSheet(spotNum, method, proofData) {
+      const payload = {
+        action: 'checkin',
+        playerId: safeGet('omsk_player_id', ''),
+        spot: spotNum,
+        method: method,
+        proof: proofData,
+        timestamp: new Date().toISOString()
+      };
+      fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
 
     let openedSectors = [];
     try { openedSectors = JSON.parse(safeGet('omsk_opened_sectors', '[]')); } catch (e) { openedSectors = []; }
@@ -862,15 +895,35 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
         reader.readAsDataURL(file);
       };
 
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => finishRender(`📍 GPS подтверждён (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`),
-          () => finishRender('📍 Демо-режим: снимок принят'),
-          { enableHighAccuracy: true, timeout: 4000 }
-        );
-      } else {
-        finishRender('📍 Демо-режим: снимок принят');
+      const rule = CHECKIN_RULES[activeCheckinIdx];
+      if (!navigator.geolocation) {
+        geoBadge.style.color = '#dc2626';
+        geoBadge.textContent = '❌ Ваш браузер не поддерживает геолокацию.';
+        return;
       }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          if (rule && rule.type === 'geo') {
+            const dist = calcDistanceMeters(latitude, longitude, rule.lat, rule.lon);
+            if (dist > rule.radius) {
+              geoBadge.style.color = '#dc2626';
+              geoBadge.textContent = `❌ Вы слишком далеко от точки (${dist} м при допустимых ${rule.radius} м). Подойдите ближе и попробуйте снова.`;
+              return;
+            }
+            sendCheckinToSheet(activeCheckinIdx, 'photo_gps', `${latitude.toFixed(5)},${longitude.toFixed(5)} (${dist}m)`);
+            finishRender(`📍 Точка подтверждена (расстояние: ${dist} м)`);
+          } else {
+            sendCheckinToSheet(activeCheckinIdx, 'photo_gps', `${latitude.toFixed(5)},${longitude.toFixed(5)}`);
+            finishRender(`📍 GPS подтверждён (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
+          }
+        },
+        () => {
+          geoBadge.style.color = '#dc2626';
+          geoBadge.textContent = '❌ Не удалось получить GPS. Включите геолокацию на телефоне и разрешите доступ к ней в браузере.';
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+      );
     }
 
     function saveFramedPhoto() {
@@ -898,15 +951,51 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
       box.style.display = 'block';
       status.textContent = '📡 Запуск камеры...';
 
+      const validateReceipt = (rawText) => {
+        const params = new URLSearchParams(rawText);
+        const fn = params.get('fn');
+        const fp = params.get('fp');
+        const t = params.get('t');
+        if (!fn || !fp || !t) {
+          return { ok: false, msg: '❌ Это не QR-код кассового чека. Отсканируйте квадратный код внизу чека.' };
+        }
+        const usedReceipts = JSON.parse(safeGet('omsk_used_receipts', '[]'));
+        if (usedReceipts.includes(fp)) {
+          return { ok: false, msg: '❌ Этот чек уже был использован ранее!' };
+        }
+        const rule = CHECKIN_RULES[activeCheckinIdx];
+        if (rule && rule.type === 'receipt') {
+          if (rule.fn && rule.fn !== '*' && fn !== rule.fn) {
+            return { ok: false, msg: `❌ Чек принадлежит другой кассе (ФН: ${fn}). Нужен чек этого заведения.` };
+          }
+          const checkDate = t.slice(0, 8);
+          if (rule.minDate && checkDate < rule.minDate) {
+            return { ok: false, msg: '❌ Срок действия чека истёк. Нужен чек за период проведения акции.' };
+          }
+        }
+        usedReceipts.push(fp);
+        safeSet('omsk_used_receipts', JSON.stringify(usedReceipts));
+        return { ok: true, proof: `fn=${fn}&fp=${fp}&t=${t}` };
+      };
+
       const run = () => {
         qrScannerInstance = new Html5Qrcode('qr-reader-box');
         qrScannerInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (decoded) => {
+          const res = validateReceipt(decoded);
+          if (!res.ok) {
+            status.style.color = '#dc2626';
+            status.textContent = res.msg;
+            return;
+          }
           stopQrScanner();
+          sendCheckinToSheet(activeCheckinIdx, 'receipt_qr', res.proof);
           completeCheckin(activeCheckinIdx);
           closeModal('modal-scanner');
         }).then(() => {
+          status.style.color = '#18353d';
           status.textContent = 'Наведите камеру на QR-код кассового чека';
         }).catch(() => {
+          status.style.color = '#dc2626';
           status.textContent = 'Не удалось запустить камеру. Проверьте разрешения в браузере.';
           btn.style.display = 'flex';
         });
