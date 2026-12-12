@@ -1,11 +1,24 @@
 {
-  "name": "Привет из Омска • Гид-квест",
+  "id": "/greetings_from/",
+  "name": "Привет из Омска!",
   "short_name": "Привет из Омска",
-  "start_url": "./index.html",
+  "start_url": "/greetings_from/index.html",
+  "scope": "/greetings_from/",
   "display": "standalone",
-  "background_color": "#eef2f5",
-  "theme_color": "#1b3644",
+  "background_color": "#18353d",
+  "theme_color": "#18353d",
   "icons": [
-    { "src": "postcard.jpg", "sizes": "512x512", "type": "image/jpeg" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
