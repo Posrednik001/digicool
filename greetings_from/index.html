@@ -477,12 +477,14 @@
 
   <!-- Модальное окно: Сканер QR-кода / чека -->
   <div class="modal-overlay" id="modal-scanner" onclick="closeOnBg(event, 'modal-scanner')">
-    <div class="modal-window" style="min-height:auto; max-width:480px; margin-top:40px;">
+    <div class="modal-window" style="min-height:auto; max-width:460px; margin-top:30px;">
       <button class="modal-close" onclick="closeModal('modal-scanner')">&times;</button>
       <div class="modal-header-pad">
-        <h2>Сканирование QR / чека</h2>
-        <p id="scan-spot-name" style="margin-top:6px; font-size:14px; font-weight:600; color:#475569;"></p>
-        <div id="qr-reader-box" style="width:100%; margin-top:12px; border-radius:12px; overflow:hidden; background:#0f172a;"></div>
+        <h2>Сканирование QR</h2>
+        <p id="scan-spot-name" style="margin-top:6px; font-size:15px; font-weight:700; color:#18353d;"></p>
+        <p style="margin-top:8px; font-size:14px; line-height:1.55; color:#475569;">Для отметки в отдельных локациях вам будет нужно купить что-либо в заведениях — участниках нашего проекта и отсканировать QR-код с кассового чека, расположенный под итоговой суммой расчёта.</p>
+        <div id="qr-reader-box" style="width:100%; margin-top:14px; border-radius:12px; overflow:hidden; background:#0f172a;"></div>
+
         <div id="scan-status-msg" style="margin-top:10px; font-size:13.5px; color:#d97706; font-weight:600;"></div>
         <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
           <input type="text" class="demo-input" id="manual-qr-input" placeholder="Или введите код с таблички / чека (демо: OMSK)">
