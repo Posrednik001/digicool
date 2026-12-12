@@ -305,7 +305,7 @@
       <nav class="main-nav" id="main-nav">
         <a href="#" class="nav-link" onclick="openModal('modal-about'); return false;">О проекте</a>
         <a href="#" class="nav-link" onclick="openModal('modal-rules'); return false;">Правила и призы</a>
-        <a href="#" class="nav-link" onclick="openModal('modal-places'); return false;">Стоит посетить</a>
+        <a href="#" class="nav-link" onclick="openModal('modal-places'); return false;">Куда пойдём?</a>
         <a href="#" class="nav-link" onclick="openModal('modal-partners'); return false;">Наши партнёры</a>
       </nav>
 
@@ -339,12 +339,12 @@
       <button class="modal-close" onclick="closeModal('modal-rules')">&times;</button>
       <div class="modal-header-pad">
         <h2>Правила и призы</h2>
-        <p style="margin-top:12px; line-height:1.55;">Посещайте локации из списка «Стоит посетить», открывайте сектора открытки и участвуйте в розыгрыше призов от партнёров.</p>
+        <p style="margin-top:12px; line-height:1.55;">Посещайте локации из списка «Куда пойдём?», открывайте сектора открытки и участвуйте в розыгрыше призов от партнёров.</p>
       </div>
     </div>
   </div>
 
-  <!-- Модальное окно: Стоит посетить -->
+  <!-- Модальное окно: Куда пойдём? -->
   <div class="modal-overlay" id="modal-places" onclick="closeOnBg(event, 'modal-places')">
     <div class="modal-window">
       <button class="modal-close" onclick="closeModal('modal-places')">&times;</button>
@@ -353,37 +353,147 @@
       </div>
 
 <!-- Карточка №1 -->
-<article class="place-item" id="place-1">
-  <h3 class="place-title"><span class="place-num-circle">1</span><span>Вокзал Омск-Пассажирский</span></h3>
-  <div class="place-photo-wrap"><img class="place-photo" src="card_01.jpg" alt="Вокзал Омск-Пассажирский" loading="lazy"></div>
-  <p class="place-desc"><br>
-К услугам пассажиров на вокзале имеются информационно-справочные услуги, зал комфорт, зал ожидания, камеры хранения, кассы дальнего следования, кассы пригородного сообщения, услуги носильщиков, переговорная комната, экспресс-доставка, гостиница, выдача справок, кафе и рестораны, wi-fi, санитарные комнаты, пеленальный стол, детская игровая площадка, заказ такси, душевые комнаты, помощь маломобильным пассажирам, банкоматы, велопарковка, зарядка мобильных устройств, услуга сезонного хранение личных вещей, поиск забытых вещей, линейный отдел полиции.<br></p>
-  <div class="place-hours">🕒 Все дни с 00:00 до 24:00</div>
+<article class="place-item" id="place-1" data-lat="54.981213" data-lon="73.370297" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">1</span><span>Стрелка Оми и Иртыша</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-01.jpg" alt="Стрелка Оми и Иртыша" loading="lazy"></div>
+  <p class="place-desc">Омская стрелка – знаковое место для города. Это не только слияние двух рек, Оми и Иртыша, но и место закладки первой Омской крепости, давшей начало самому городу. В память о тех событиях на набережной установлен памятный знак в виде пушки на постаменте, информационная табличка с историей основания города прилагается. А ещё прилагается целая связка замочков, видимо, стрелка пользуется популярностью у новобрачных. Состояния места, увы, не на высоте: и саму набережную, и пушку с пьедесталом давно пора подновить.</p>
+  <div class="place-hours">🕒 Ежедневно с 00:00 до 24:00</div>
   <div class="place-actions">
-    <a href="https://yandex.ru/maps/org/zheleznodorozhny_vokzal_omsk_passazhirskiy/1040267374/" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
-    <a href="https://rzd.ru/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <a href="https://yandex.ru/maps/-/CXTRRZIx" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://www.tripadvisor.ru/Attraction_Review-g298530-d9797321-Reviews-Omsk_Point-Omsk_Omsk_Oblast_Siberian_District.html" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
     <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('1')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
-    <a href="tel:88007750000" class="sq-btn" title="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
   </div>
-<div id="checkin-box-1" class="demo-check-label"></div>
+  <div id="checkin-box-1" class="demo-check-label"></div>
 </article>
 
 
 <!-- Карточка №2 -->
-<article class="place-item" id="place-2">
-  <h3 class="place-title"><span class="place-num-circle">2</span><span>Ресторан «Сибирская Корона»</span></h3>
-  <div class="place-photo-wrap"><img class="place-photo" src="https://avatars.mds.yandex.net/get-altay/6310045/2a0000018fa27a61c64140ca9d3367093751/XXXL" alt="Ресторан «Сибирская Корона»" loading="lazy"></div>
-  <p class="place-desc">Ресторан «Сибирская Корона» — это уютное место с приятной атмосферой и хорошим выбором пива. Здесь можно вкусно поесть и провести время с друзьями. В меню представлены классические блюда и напитки по доступным ценам.</p>
-  <div class="place-hours">🕒 Все дни с 11:00 до 23:00</div>
+<article class="place-item" id="place-2" data-lat="54.980768" data-lon="73.373052" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">2</span><span>Шар Бухгольца</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-02.jpg" alt="Шар Бухгольца" loading="lazy"></div>
+  <p class="place-desc">Шар Бухгольца (официальное название — памятник «Держава») — знаменитый семиметровый монумент в центре Омска на площади Бухгольца. Он посвящён освоению Сибири и памяти основателя Омской крепости Ивана Дмитриевича Бухгольца, который в 1716 году заложил её у слияния Оми и Иртыша. <br><br>
+Старая версия (1997–2026): Скульптор Василий Трохимчук и архитектор А. Александрович создали объект изначально как временный. Из-за нехватки средств его сделали из стеклопластика с росписью вместо объёмных рельефов. За почти 30 лет материал обветшал и стал аварийным, а во время сильных ветров шар даже сдвигало с места.<br><br>
+Демонтаж и обновление (2026): В мае 2026 года старый шар разобрали. В сентябре 2026 года на площади открыли обновлённую версию — семиметровый металлический шар весом около 20 тонн с объёмными горельефами.</p>
+  <div class="place-hours">🕒 Ежедневно с 00:00 до 24:00</div>
   <div class="place-actions">
-    <a href="https://yandex.ru/maps/org/sibirskaya_korona/1314800348/" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
-    <a href="https://sibkoromsk.ru/partizan" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
-    <a href="https://vk.ru/sibkoromsk" target="_blank" rel="noopener" class="sq-btn" title="Соцсети"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-    <button type="button" class="sq-btn" title="Сканировать код" onclick="openQrCheckin('2')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></button>
-    <a href="tel:+73812925383" class="sq-btn" title="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <a href="https://yandex.ru/maps/-/CXTRVEzM" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://omskgazzeta.ru/rubrika/gorod/kak-otkryvali-shar-derzhava-na-ploshhadi-buhgolca/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('2')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
   </div>
   <div id="checkin-box-2" class="demo-check-label"></div>
 </article>
+
+
+<!-- Карточка №3 -->
+<article class="place-item" id="place-2" data-lat="54.979158" data-lon="73.373627" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">2</span><span>Центр изучения истории Гражданской войны</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-03.jpg" alt="Центр изучения истории Гражданской войны" loading="lazy"></div>
+  <p class="place-desc">Центр изучения истории Гражданской войны в Омске — это уникальная научно-просветительская и выставочная площадка на базе Исторического архива Омской области, открытая в январе 2012 года. Он располагается в бывшем особняке купца К. А. Батюшкина, где в 1918–1919 годах находилась личная резиденция Верховного правителя России адмирала А. В. Колчака.<br><br>
+
+Историческое здание. Особняк начала XX века является объектом культурного наследия и напрямую связан с периодом, когда Омск был провозглашен столицей антибольшевистской России.<br><br>
+
+Экспозиция. В залах представлены копии и подлинники документов, фотографии, карты, монеты и ассигнации 1917–1922 годов, а также воссозданы интерьерные сцены.<br><br>
+
+Мероприятия. Сотрудники проводят обзорные и тематические экскурсии, лекции, кинолектории с демонстрацией хроники старого Омска и научные конференции.</p>
+  <div class="place-hours">🕒 По будням с 09:00 до 17:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/-/CXTRVZ1D" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://iaoo.ru/page/civil-war-center" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('2')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  </div>
+  <div id="checkin-box-2" class="demo-check-label"></div>
+</article>
+
+
+<!-- Карточка №4 -->
+<article class="place-item" id="place-4" data-lat="54.98025" data-lon="73.374898" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">4</span><span>Памятник Колчаку</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-04.jpg" alt="Памятник Колчаку" loading="lazy"></div>
+  <p class="place-desc">Скульптура адмирала Колчака находится напротив одноименного ресторана. я. е. Ресторан Колчака. Архитектура здания кажется путаным сочетанием старых и современных стилей. Ресторан был отремонтирован в 2007 году и имеет ряд изображений на стороне, со скульптурами зеленых орлов, которые держат часы с крыши. Существует кирпичный фасад, который прерывается несколькими витражами и рельефами ангелов. Трудно понять тему дизайна или того, что хотел сделать архитектор.<br><br>
+
+К сожалению, памятник адмиралу Колчаку, который стоит перед зданием, также немного смутит вас. Серая скульптура показывает, что Колчак стоит в деревянной лодке. По обеим сторонам скульптуры находятся две секции, из которых вода выливается в нижнюю часть лодки. Адмирал стоит с правым кулаком, сжатым рядом с ним, и левая рука опирается на библию, похоже, в результате присяги. Памятник был установлен в 2012 году. Он был признанным во всем мире лидером России в период с 1918 по 1920 год, после того как царь Николай II был вынужден отказаться от престола. Затем Омск был признан столицей России, а золотовалютные резервы государства были сохранены здесь из-за неопределенности первой мировой войны и охранялись чехословацким легионом. Колчак был лидером «белой армии», сражавшейся против большевиков.<br><br></p>
+  <div class="place-hours">🕒 Ежедневно с 00:00 до 24:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/-/CXTRZYjl" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://banket.kolchakclub.ru/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('4')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  </div>
+  <div id="checkin-box-4" class="demo-check-label"></div>
+</article>
+
+<!-- Карточка №5 -->
+<article class="place-item" id="place-5" data-lat="54.980139" data-lon="73.377133" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">5</span><span>Гостиница купца Зайцева</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-05.jpg" alt="Гостиница купца Зайцева" loading="lazy"></div>
+  <p class="place-desc">Первое здание гостиницы построил купец Георгий Зайцев в 1880-х годах. Позже заведение перешло к его супруге Серафиме, которая в 1898 году открыла здесь ресторан, а в начале XX века гостиницу переименовали в «Европу».<br><br>
+
+После революции в здании размещался горком партии, а затем вновь заработала гостиница под названием «Сибирь». В конце 1930-х годов по проекту архитектора Г. А. Капустина возвели пристройку в стиле конструктивизм; здание является памятником архитектуры.<br><br>
+
+После реконструкции комплекс открылся под брендом сети Accor (первый отель группы за Уралом).</p>
+  <div class="place-hours">🕒 Ежедневно с 00:00 до 24:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/-/CXTRZOkA" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="http://www.ibisomsk.ru/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <a href="https://vk.ru/ibisomsk" target="_blank" rel="noopener" class="sq-btn" title="Соцсети"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('5')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <a href="tel:+73812311551" class="sq-btn" title="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+  <div id="checkin-box-5" class="demo-check-label"></div>
+</article>
+
+
+<!-- Карточка №6 -->
+<article class="place-item" id="place-6" data-lat="54.980087" data-lon="73.37835" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">6</span><span>Краеведческий музей</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-06.jpg" alt="Краеведческий музей" loading="lazy"></div>
+  <p class="place-desc">Омский государственный историко-краеведческий музей — это место, где вы можете узнать много интересного об истории и природе Омской области. В музее представлены разнообразные экспозиции, от древних археологических находок до истории освоения Сибири и современности.<br><br>
+Посетители могут увидеть историческую реконструкцию похода Ермака в Сибирь, макет Омской крепости, раритетные автомобили и древние орудия бронзового века. В музее также есть раздел, посвященный народам края.</p>
+  <div class="place-hours">🕒 Вторник - Воскресенье с 10:00 до 18:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/-/CXTRZX5W" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://sibmuseum.ru/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('6')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <a href="tel:+73812314747" class="sq-btn" title="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+  <div id="checkin-box-6" class="demo-check-label"></div>
+</article>
+
+
+<!-- Карточка №7 -->
+<article class="place-item" id="place-7" data-lat="54.980476" data-lon="73.378447" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">7</span><span>Музей имени Врубеля</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-07.jpg" alt="Музей имени Врубеля" loading="lazy"></div>
+  <p class="place-desc">Омский областной музей изобразительных искусств имени М. А. Врубеля — крупнейший художественный музей в Сибири, работающий в трёх исторических зданиях в центре Омска. В частности вот это вот здание, это бывший генерал-губернаторский дворец.<br><br>
+  Двухэтажное каменное палаццо в стиле неоренессанс с бельведером построено в 1859–1862 годах по проекту архитектора Ф. Ф. Вагнера под руководством инженера К. Е. Лазорева как резиденция генерал-губернаторов Западной Сибири и Степного края. С 1924 года здесь начала работу картинная галерея, ставшая основой музея им. М. А. Врубеля (официальное имя художника музей носит с 1995 года).<br><br>
+ В залах корпуса представлены западноевропейское искусство XVI–XIX веков (живопись, графика, рисунки мастеров Италии, Франции, Голландии, Фландрии, Германии), экспозиция декоративно-прикладного искусства «Стиль в зеркале эпохи» (мебель, фарфор, стекло), а также исторические выставки, посвящённые самому дворцу.</p>
+  <div class="place-hours">🕒 Вторник - Воскресенье с 10:00 до 19:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/-/CXTR6696" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://vrubel.ru/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('7')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <a href="tel:+73812241564" class="sq-btn" title="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+  <div id="checkin-box-7" class="demo-check-label"></div>
+</article>
+
+
+<!-- Карточка №8 -->
+<article class="place-item" id="place-8" data-lat="54.979168" data-lon="73.380301" data-radius="100">
+  <h3 class="place-title"><span class="place-num-circle">8</span><span>Дон Кихот</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="images/foto-08.jpg" alt="Дон Кихот" loading="lazy"></div>
+  <p class="place-desc">На площади перед обновлённым Омский театр юных зрителей установлена  вот такая вот интересная жанровая скульптура «Дон Кихот». Она была смонтирована в 1995 году. Автором композиции является Александр Капралов. Скульптура представляет собой несущегося вперед коня, на котором сидит невозмутимый всадник со своим верным слугой. Не забудьте сохранить её для своей фотоколлекции!</p>
+  <div class="place-hours">🕒 Ежедневно с 00:00 до 24:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/-/CXTR6XkY" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('8')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  </div>
+  <div id="checkin-box-8" class="demo-check-label"></div>
+</article>
+
+
+
+
+
 
 
 
@@ -428,7 +538,6 @@
             <button type="button" class="tool-btn" onclick="downloadKeyFile()">💾 Скачать ключ</button>
             <button type="button" class="tool-btn" onclick="document.getElementById('key-upload').click()">📂 Загрузить ключ</button>
             <button type="button" class="tool-btn" onclick="toggleStaffPanel()">🔐 Персонал</button>
-            <button type="button" class="tool-btn" onclick="resetDemoProgress()">🔄 Сбросить</button>
             <input type="file" id="key-upload" accept=".key,.json" style="display:none" onchange="uploadKeyFile(event)">
           </div>
 
@@ -438,8 +547,17 @@
             <input type="text" class="demo-input" id="staff-id-input" placeholder="ID гостя (например, ID-123456)">
             <button type="button" class="action-btn" style="width:100%; justify-content:center;" onclick="checkGuestStaff()">Проверить статус</button>
             <div id="staff-check-result" style="margin-top:10px; font-size:14px;"></div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; color:#18353d; cursor:pointer;">
+                <input type="checkbox" id="demo-mode-toggle" style="width:16px; height:16px; accent-color:#18353d;" onchange="toggleDemoMode(this.checked)">
+                <span>Демо-режим (чекбоксы)</span>
+              </label>
+              <button type="button" class="tool-btn" style="flex:0 0 auto; padding:7px 12px; font-size:12.5px;" onclick="resetDemoProgress()">🔄 Сбросить прогресс</button>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
   </div>
@@ -512,29 +630,9 @@
 
 <script>
 
-    /* === БЛОК 5: ДАННЫЕ ЛОКАЦИЙ И ПАРТНЁРОВ === */
+    /* === БЛОК 5: ДАННЫЕ ПАРТНЁРОВ === */
+    const MAP_HOST = 'https://yandex.ru/maps/?text=Омск+';
 
-    const MAP_HOST = 'https://' + 'yandex.' + 'ru/maps/?text=Омск+';
-    const WIKI_API = 'https://' + 'ru.wikipedia.' + 'org/w/api.php?action=query&prop=pageimages&format=json&origin=*&pithumbsize=800&titles=';
-
-    const PLACES = [
-      ['Любинский проспект (ул. Ленина)', 'Парадная купеческая улица конца XIX — начала XX века с доходными домами, музеями, кофейнями и скульптурами Любочки и Степаныча.', '+73812200047', 'ул. Ленина, 14', 'Любинский проспект'],
-      ['Тарские ворота', 'Воссозданные северные ворота второй Омской крепости, через которые проходил каторжный путь Фёдора Достоевского.', '+73812242968', 'ул. Спартаковская, 1А', 'Тарские ворота'],
-      ['Музей имени М. А. Врубеля', 'Крупнейший художественный музей Сибири в здании бывшего Генерал-губернаторского дворца с единственной за Уралом работой Врубеля.', '+73812200047', 'ул. Ленина, 23', 'Омский областной музей изобразительных искусств имени М. А. Врубеля'],
-      ['Омский академический театр драмы', 'Старейший драматический театр Сибири в роскошном здании 1905 года с барельефами и колоннадой.', '+73812244042', 'ул. Ленина, 8А', 'Омский академический театр драмы'],
-      ['Литературный музей им. Ф. М. Достоевского', 'Расположен в бывшем доме коменданта крепости, где писатель бывал после освобождения из Омского острога.', '+73812242968', 'ул. Достоевского, 1', 'Омский государственный литературный музей имени Ф. М. Достоевского'],
-      ['Иртышская набережная', 'Живописный променад вдоль Иртыша протяжённостью более 4 километров с лучшими видами на речные закаты и Ленинградский мост.', '+73812787878', 'Иртышская набережная', 'Иртышская набережная (Омск)'],
-      ['Парк «Зелёный остров»', 'Большая парковая зона на берегу Иртыша с аллеями, лодочной станцией, смотровыми площадками и колесом обозрения.', '+73812211411', 'ул. Старозагородная Роща, 10', 'Зелёный остров (Омск)'],
-      ['Советский парк культуры и отдыха', 'Главный парк Нефтяников на высоком берегу Иртыша со спусками к воде, сосновым бором и панорамой на левый берег.', '+73812670709', 'ул. Андрианова, 3', 'Советский парк (Омск)'],
-      ['Музейный комплекс воинской славы омичей', 'Экспозиция военной истории и выставка боевой техники под открытым небом в центре города.', '+73812238550', 'ул. Таубе, 7', 'Омский государственный историко-краеведческий музей'],
-      ['Омский историко-краеведческий музей', 'Один из старейших музеев Сибири с коллекциями этнографии, археологии и природы Омского Прииртышья.', '+73812314747', 'ул. Ленина, 23А', 'Омский государственный историко-краеведческий музей'],
-      ['Никольский Казачий собор', 'Старейший сохранившийся каменный храм Омска (1833–1840 гг.), хранивший знаменитое знамя Ермака.', '+73812318508', 'ул. Ленина, 27', 'Никольский Казачий собор (Омск)'],
-      ['Музей «Искусство Омска»', 'Современное выставочное пространство на территории Омской крепости с коллекциями омских художников и фотографов.', '+73812957375', 'ул. Партизанская, 5А лит. М', 'Искусство Омска'],
-      ['Пожарная каланча', 'Архитектурная доминанта старого Омска начала XX века на улице Интернациональной с панорамой на центр города.', '+73812241515', 'ул. Интернациональная, 41', 'Пожарная каланча (Омск)'],
-      ['Парк Победы и Мемориальный комплекс', 'Мемориальный лесопарк на левом берегу Иртыша с озёрами, часовней и Вечным огнём.', '+73812752200', 'ул. Суворова, 110', 'Парк имени 30-летия Победы (Омск)'],
-      ['Дендрологический сад им. Г. И. Гензе', 'Уникальный памятник природы в черте города с коллекцией редких хвойных и лиственных деревьев со всего мира.', '+73812241634', 'ул. Красный Путь, 86', 'Омский дендрологический сад'],
-      ['Большереченский зоопарк', 'Единственный в России сельский зоопарк, расположенный в живописной пойме Иртыша и речки Большой.', '+73816921796', 'ул. Красный Путь, 86', 'Большереченский зоопарк']
-    ];
 
     const PARTNERS = [
       ['Кофейня «Сибирский Брю»', 'Спешелти-кофейня в центре Омска с авторскими напитками на сибирских травах и свежей выпечкой. Скидка 15% по карте участника.', 'https://' + 'example.' + 'com', 'https://' + 'vk.' + 'com'],
@@ -654,18 +752,35 @@
     window.addEventListener('resize', syncUnlockedCells);
     window.addEventListener('load', syncUnlockedCells);
 
-    function markCardOpenedUI(num) {
-      let box = document.getElementById(`checkin-box-${num}`);
-      if (!box) {
+    let isDemoMode = safeGet('omsk_demo_mode', '0') === '1';
+
+    function renderAllCardsCheckState() {
+      const toggleEl = document.getElementById('demo-mode-toggle');
+      if (toggleEl) toggleEl.checked = isDemoMode;
+      for (let num = 1; num <= 18; num++) {
         const card = document.getElementById(`place-${num}`);
-        if (card) {
+        if (!card) continue;
+        let box = document.getElementById(`checkin-box-${num}`);
+        if (!box) {
           box = document.createElement('div');
           box.id = `checkin-box-${num}`;
           box.className = 'demo-check-label';
           card.appendChild(box);
         }
+        if (openedSectors.includes(num)) {
+          box.innerHTML = `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`;
+        } else if (isDemoMode) {
+          box.innerHTML = `<input type="checkbox" class="demo-place-cb" aria-label="Отметить" onchange="toggleDemoPlace(${num}, this.checked)">`;
+        } else {
+          box.innerHTML = '';
+        }
       }
-      if (box) box.innerHTML = `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`;
+    }
+
+    function toggleDemoMode(enabled) {
+      isDemoMode = enabled;
+      safeSet('omsk_demo_mode', enabled ? '1' : '0');
+      renderAllCardsCheckState();
     }
 
     function updateProgressUI() {
@@ -676,7 +791,7 @@
       document.querySelectorAll('.grid-cell').forEach((cell, idx) => {
         cell.classList.toggle('unlocked', openedSectors.includes(idx + 1));
       });
-      openedSectors.forEach(num => markCardOpenedUI(num));
+      renderAllCardsCheckState();
       syncUnlockedCells();
     }
 
@@ -686,10 +801,6 @@
         safeSet('omsk_opened_sectors', JSON.stringify(openedSectors));
       }
       updateProgressUI();
-      const box = document.getElementById(`checkin-box-${idx}`);
-      if (box && checked) {
-        box.innerHTML = `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`;
-      }
     }
 
     function resetDemoProgress() {
@@ -699,52 +810,16 @@
         localStorage.removeItem('omsk_used_receipts');
       } catch (e) {}
       updateProgressUI();
-      PLACES.forEach((p, i) => {
-        const idx = i + 1;
-        const box = document.getElementById(`checkin-box-${idx}`);
-        if (box) {
-          box.innerHTML = `<input type="checkbox" class="demo-place-cb" aria-label="Отметить посещение" onchange="toggleDemoPlace(${idx}, this.checked)">`;
-        }
-      });
     }
-
-    PLACES.forEach((p, i) => {
-      const idx = i + 1;
+    for (let idx = 1; idx <= 18; idx++) {
       const isOpened = openedSectors.includes(idx);
       const cell = document.createElement('a');
       cell.href = `#place-${idx}`;
       cell.className = 'grid-cell' + (isOpened ? ' unlocked' : '');
-      cell.setAttribute('aria-label', p[0]);
+      cell.setAttribute('aria-label', `Локация №${idx}`);
       cell.onclick = (e) => { e.preventDefault(); openPlaceAnchor(`place-${idx}`); };
       grid.appendChild(cell);
-
-      const siteUrl = 'https://' + 'yandex.' + 'ru/search/?text=' + encodeURIComponent('Омск ' + p[0]);
-      const item = document.createElement('article');
-      item.className = 'place-item';
-      item.id = `place-${idx}`;
-      item.innerHTML = `
-        <h3 class="place-title"><span class="place-num-circle">${idx}</span><span>${p[0]}</span></h3>
-        <div class="place-photo-wrap"><img class="place-photo" id="photo-${idx}" src="postcard.jpg" alt="${p[0]}" loading="lazy"></div>
-        <p class="place-desc">${p[1]}</p>
-        <div class="place-actions">
-          <a href="${MAP_HOST}${encodeURIComponent(p[3])}" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте">${ICON_PIN}</a>
-          <a href="${siteUrl}" target="_blank" rel="noopener" class="sq-btn" title="Сайт">${ICON_WEB}</a>
-          <button type="button" class="sq-btn" title="Сделать фото на точке" onclick="alert('Демо: камера для фото-чек-ина')">${ICON_CAM}</button>
-        </div>
-        <div id="checkin-box-${idx}" class="demo-check-label">
-          ${isOpened
-            ? `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`
-            : `<input type="checkbox" class="demo-place-cb" aria-label="Отметить посещение" onchange="toggleDemoPlace(${idx}, this.checked)">`}
-        </div>
-      `;
-      list.appendChild(item);
-
-      fetch(WIKI_API + encodeURIComponent(p[4])).then(r => r.json()).then(data => {
-        const pages = data.query && data.query.pages;
-        const page = pages && Object.values(pages)[0];
-        if (page && page.thumbnail && page.thumbnail.source) document.getElementById(`photo-${idx}`).src = page.thumbnail.source;
-      }).catch(() => {});
-    });
+    }
 
     PARTNERS.forEach((pt, i) => {
       const item = document.createElement('article');
@@ -930,7 +1005,12 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
         reader.readAsDataURL(file);
       };
 
-      const rule = CHECKIN_RULES[activeCheckinIdx];
+      const cardEl = document.getElementById(`place-${activeCheckinIdx}`);
+      const rule = CHECKIN_RULES[activeCheckinIdx] || {};
+      const targetLat = cardEl && cardEl.dataset.lat ? parseFloat(cardEl.dataset.lat) : rule.lat;
+      const targetLon = cardEl && cardEl.dataset.lon ? parseFloat(cardEl.dataset.lon) : rule.lon;
+      const targetRadius = cardEl && cardEl.dataset.radius ? parseInt(cardEl.dataset.radius, 10) : (rule.radius || 250);
+
       if (!navigator.geolocation) {
         geoBadge.style.color = '#dc2626';
         geoBadge.textContent = '❌ Ваш браузер не поддерживает геолокацию.';
@@ -939,13 +1019,14 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const { latitude, longitude } = pos.coords;
-          if (rule && rule.type === 'geo') {
-            const dist = calcDistanceMeters(latitude, longitude, rule.lat, rule.lon);
-            if (dist > rule.radius) {
+          if (!isNaN(targetLat) && !isNaN(targetLon)) {
+            const dist = calcDistanceMeters(latitude, longitude, targetLat, targetLon);
+            if (dist > targetRadius) {
               geoBadge.style.color = '#dc2626';
-              geoBadge.textContent = `❌ Вы слишком далеко от точки (${dist} м при допустимых ${rule.radius} м). Подойдите ближе и попробуйте снова.`;
+              geoBadge.textContent = `❌ Вы слишком далеко от точки (${dist} м при допустимых ${targetRadius} м). Подойдите ближе и попробуйте снова.`;
               return;
             }
+
             sendCheckinToSheet(activeCheckinIdx, 'photo_gps', `${latitude.toFixed(5)},${longitude.toFixed(5)} (${dist}m)`);
             finishRender(`📍 Точка подтверждена (расстояние: ${dist} м)`);
           } else {
@@ -1000,16 +1081,12 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
         if (usedReceipts.includes(fp)) {
           return { ok: false, msg: '❌ Этот чек уже был использован ранее!' };
         }
-        const rule = CHECKIN_RULES[activeCheckinIdx];
-        if (rule && rule.type === 'receipt') {
-          if (rule.fn && rule.fn !== '*' && fn !== rule.fn) {
-            return { ok: false, msg: `❌ Чек принадлежит другой кассе (ФН: ${fn}). Нужен чек этого заведения.` };
-          }
-          const checkDate = t.slice(0, 8);
-          if (rule.minDate && checkDate < rule.minDate) {
-            return { ok: false, msg: '❌ Срок действия чека истёк. Нужен чек за период проведения акции.' };
-          }
+        const rule = CHECKIN_RULES[activeCheckinIdx] || {};
+        const minDate = rule.minDate || '20261201';
+        if (t.slice(0, 8) < minDate) {
+          return { ok: false, msg: '❌ Срок действия чека истёк. Нужен чек за период проведения акции.' };
         }
+
         usedReceipts.push(fp);
         safeSet('omsk_used_receipts', JSON.stringify(usedReceipts));
         return { ok: true, proof: `fn=${fn}&fp=${fp}&t=${t}` };
