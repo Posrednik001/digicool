@@ -275,6 +275,15 @@
     .demo-input { width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; margin: 8px 0; outline: none; }
     .demo-input:focus { border-color: #18353d; }
   </style>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#18353d">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js', { scope: '/greetings_from/' });
+    }
+  </script>
+
 </head>
 
   <!-- === БЛОК 4: HTML-РАЗМЕТКА СТРАНИЦЫ И МОДАЛЬНЫХ ОКОН === -->
