@@ -1,0 +1,11 @@
+{
+  "name": "Привет из Омска • Гид-квест",
+  "short_name": "Привет из Омска",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef2f5",
+  "theme_color": "#1b3644",
+  "icons": [
+    { "src": "postcard.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}
