@@ -1,4 +1,4 @@
-const CACHE_NAME = 'collection-game-v1';
+const CACHE_NAME = 'collection-game-v2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -29,7 +29,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  if (url.origin !== self.location.origin || event.request.method !== 'GET') {
+  if (url.origin !== self.location.origin || event.request.method !== 'GET' || url.pathname.startsWith('/greetings_from/')) {
     return;
   }
 
