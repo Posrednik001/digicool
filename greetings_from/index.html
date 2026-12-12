@@ -534,7 +534,7 @@
 
     // Правила проверки для каждой карточки (1..18)
     const CHECKIN_RULES = {
-      1: { type: 'geo', lat: 54.940352, lon: 73.382167, radius: 250 }, // Впишите сюда координаты дома для теста (lat, lon) и радиус в метрах
+      1: { type: 'geo', lat: 55.036370, lon: 73.292240, radius: 250 }, // Впишите сюда координаты дома для теста (lat, lon) и радиус в метрах
       2: { type: 'receipt', fn: '*', minDate: '20260101' }            // Впишите 16-значный номер ФН из чека вместо '*' для строгой привязки к кассе
     };
 
@@ -561,7 +561,6 @@
       fetch(API_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       }).catch(() => {});
     }
@@ -667,7 +666,10 @@
 
     function resetDemoProgress() {
       openedSectors = [];
-      try { localStorage.removeItem('omsk_opened_sectors'); } catch (e) {}
+      try {
+        localStorage.removeItem('omsk_opened_sectors');
+        localStorage.removeItem('omsk_used_receipts');
+      } catch (e) {}
       updateProgressUI();
       PLACES.forEach((p, i) => {
         const idx = i + 1;
