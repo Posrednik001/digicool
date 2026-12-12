@@ -178,13 +178,20 @@
       font-style: italic; font-size: 20px; font-weight: 700;
       color: #18353d; padding-right: 40px;
     }
+    /* Карточка ID с QR-кодом */
     .id-card-box {
-      margin: 12px 25px 0; padding: 28px 22px; background: #f8fafc;
-      border: 1.5px solid #e2e8f0; border-radius: 16px; text-align: center;
+      margin: 12px 25px 0; padding: 26px 20px; background: #f8fafc;
+      border: 1.5px solid #e2e8f0; border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
     }
     .id-code-title {
-      font-size: 24px; font-weight: 800; letter-spacing: 1px;
-      color: #18353d; margin-bottom: 18px; padding-right: 0 !important;
+      font-size: 22px !important; font-weight: 800; letter-spacing: 1px;
+      color: #18353d; margin-bottom: 18px; padding-right: 0 !important; text-align: center;
+    }
+    .status-pill {
+      display: inline-block; margin-top: 8px; padding: 6px 16px;
+      background: #ffffff; border: 1.5px solid #18353d; color: #18353d;
+      border-radius: 20px; font-size: 13.5px; font-weight: 700;
     }
     .qr-pulse-wrap {
       display: inline-flex; flex-direction: column; align-items: center;
@@ -400,20 +407,20 @@
     <div class="modal-window">
       <button class="modal-close" onclick="closeModal('modal-id')">&times;</button>
       <div class="id-card-box">
-        <h2 class="id-code-title" id="player-id-title">Идентификатор: PG-000000</h2>
+        <h2 class="id-code-title" id="player-id-title">ID-000000</h2>
         <div class="qr-pulse-wrap">
           <div id="player-qrcode"></div>
-          <div class="qr-digits" id="qr-digits">PG-000000</div>
+          <div class="qr-digits" id="qr-digits">ID-000000</div>
         </div>
-        <div>
-          <span class="progress-pill" id="id-progress-text">Прогресс: <b>0/18</b></span>
-        </div>
+        <span class="progress-pill" id="id-progress-text">Прогресс: <b>0/18</b></span>
+        <span class="status-pill" id="id-status-text">Статус: Новичок</span>
 
         <div class="id-instructions">
-          <p><b>Как использовать код для получения скидок:</b></p>
-          <p>1. При посещении заведения-партнёра откройте этот экран и покажите динамический QR-код сотруднику на кассе.</p>
-          <p>2. Сотрудник отсканирует код или сверит ваш персональный ID, чтобы применить скидку или комплимент.</p>
-          <p>3. Чем больше секторов открытки вы открыли, тем выше ваш статус и уровень привилегий.</p>
+          <p style="font-size:16px; color:#18353d;"><b>Что это за код?</b></p>
+          <p>Это ваш личный ключ участника нашего квеста, который хранится в вашем телефоне, и все ваши достижения записываются именно на него. Не важно, когда и где вы начнёте и закончите эту игру — ваш игровой прогресс будет сохранён вне зависимости от того, как вы продолжите свою игру: в браузере своего телефона или установите наше приложение.</p>
+          <p>Ко всему прочему, этот код нужен для того, чтобы вы в процессе своего движения по маршруту смогли получать скидки и подарки от партнёров нашей игры.</p>
+          <p>При посещении заведения-партнёра откройте этот экран и покажите свой персональный QR-код сотруднику на кассе. Сотрудник отсканирует ваш код и вручит вам подарок или предоставит скидку при оплате покупок.</p>
+          <p><b>Помните!</b> Чем больше секторов вы уже открыли, тем выше ваш статус участника и тем более интересные предложения могут сделать лично вам наши партнёры.</p>
         </div>
 
         <div class="id-tools-box">
@@ -426,9 +433,9 @@
           </div>
 
           <div class="staff-panel" id="staff-panel">
-            <div style="font-weight:700; margin-bottom:6px;">Проверка гостя сотрудником</div>
+            <div style="font-weight:700; margin-bottom:6px;">Запрос к серверу</div>
             <input type="password" class="demo-input" id="staff-pin-input" placeholder="ПИН-код заведения (демо: 1234)">
-            <input type="text" class="demo-input" id="staff-id-input" placeholder="ID гостя (например, PG-123456)">
+            <input type="text" class="demo-input" id="staff-id-input" placeholder="ID гостя (например, ID-123456)">
             <button type="button" class="action-btn" style="width:100%; justify-content:center;" onclick="checkGuestStaff()">Проверить статус</button>
             <div id="staff-check-result" style="margin-top:10px; font-size:14px;"></div>
           </div>
@@ -469,6 +476,15 @@
               <span>Показать друзьям</span>
             </button>
           </div>
+        </div>
+
+        <!-- Экран 3: После скачивания открытки -->
+        <div id="photo-step-3" style="display:none;">
+          <p style="margin-top:10px; font-size:14.5px; line-height:1.55; color:#334155;">Локация уже открыта, но мы не ограничиваем вас в количестве сделанных на этом месте фотографий, так что можете сделать ещё одну, две и сто фотографий, и из всех этих фото мы поможем вам сделать памятные открытки.</p>
+          <button type="button" class="action-btn" onclick="document.getElementById('camera-file-input').click()" style="width:100%; justify-content:center; margin-top:16px; padding:12px 18px; font-size:15px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Включить камеру</span>
+          </button>
         </div>
       </div>
     </div>
@@ -534,7 +550,7 @@
 
     // Правила проверки для каждой карточки (1..18)
     const CHECKIN_RULES = {
-      1: { type: 'geo', lat: 55.036370, lon: 73.292240, radius: 250 }, // Впишите сюда координаты дома для теста (lat, lon) и радиус в метрах
+      1: { type: 'geo', lat: 54.940352, lon: 73.382167, radius: 250 }, // Впишите сюда координаты дома для теста (lat, lon) и радиус в метрах
       2: { type: 'receipt', fn: '*', minDate: '20260101' }            // Впишите 16-значный номер ФН из чека вместо '*' для строгой привязки к кассе
     };
 
@@ -570,13 +586,22 @@
 
     function initPlayerId() {
       let pid = safeGet('omsk_player_id', '');
-      if (!pid) {
-        pid = 'PG-' + Math.floor(100000 + Math.random() * 900000);
+      if (!pid || pid.startsWith('PG-')) {
+        const digits = pid ? pid.replace(/\D/g, '') : Math.floor(100000 + Math.random() * 900000);
+        pid = 'ID-' + digits;
         safeSet('omsk_player_id', pid);
       }
-      document.getElementById('player-id-title').textContent = 'Идентификатор: ' + pid;
+      document.getElementById('player-id-title').textContent = pid;
       document.getElementById('qr-digits').textContent = pid;
       renderQRCode(pid);
+    }
+
+    function getPlayerStatus(count) {
+      if (count >= 18) return 'Легенда города';
+      if (count >= 13) return 'Почётный гость';
+      if (count >= 7) return 'Знаток Омска';
+      if (count >= 3) return 'Исследователь';
+      return 'Новичок';
     }
 
     function renderQRCode(text) {
@@ -644,7 +669,10 @@
     }
 
     function updateProgressUI() {
-      document.getElementById('id-progress-text').innerHTML = `Прогресс: <b>${openedSectors.length}/${PLACES.length}</b>`;
+      const cnt = openedSectors.length;
+      document.getElementById('id-progress-text').innerHTML = `Прогресс: <b>${cnt}/18</b>`;
+      const stEl = document.getElementById('id-status-text');
+      if (stEl) stEl.textContent = `Статус: ${getPlayerStatus(cnt)}`;
       document.querySelectorAll('.grid-cell').forEach((cell, idx) => {
         cell.classList.toggle('unlocked', openedSectors.includes(idx + 1));
       });
@@ -760,7 +788,8 @@
       const gid = document.getElementById('staff-id-input').value.trim().toUpperCase();
       const out = document.getElementById('staff-check-result');
       if (pin !== '1234') { out.innerHTML = '<span style="color:#dc2626;">Неверный ПИН-код (демо: 1234)</span>'; return; }
-      out.innerHTML = `<div style="padding:10px;background:#dcfce7;border-radius:8px;color:#166534;"><b>✓ Гость ${gid || safeGet('omsk_player_id', '')} подтверждён!</b><br>Открыто локаций: ${openedSectors.length} из 18</div>`;
+      const cnt = openedSectors.length;
+      out.innerHTML = `<div style="padding:10px;background:#dcfce7;border-radius:8px;color:#166534;"><b>✓ Статус подтверждён.</b><br>Игроком открыто <b>${cnt} из 18</b> возможных локаций (${getPlayerStatus(cnt)}).</div>`;
     }
 function toggleMenu() { document.getElementById('burger-btn').classList.toggle('open'); document.getElementById('main-nav').classList.toggle('open'); }
 function openModal(id) {
@@ -787,8 +816,10 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
 
     function openPhotoCheckin(idx) {
       activeCheckinIdx = parseInt(idx, 10);
-      document.getElementById('photo-step-1').style.display = 'block';
+      const isAlreadyOpen = openedSectors.includes(activeCheckinIdx);
+      document.getElementById('photo-step-1').style.display = isAlreadyOpen ? 'none' : 'block';
       document.getElementById('photo-step-2').style.display = 'none';
+      document.getElementById('photo-step-3').style.display = isAlreadyOpen ? 'block' : 'none';
       document.getElementById('camera-file-input').value = '';
       document.getElementById('geo-status-badge').textContent = '';
       openModal('modal-photo');
@@ -888,9 +919,11 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
             drawDecorQrBadge(ctx, W, H, () => {
               lastFramedUrl = c.toDataURL('image/jpeg', 0.95);
               document.getElementById('photo-step-1').style.display = 'none';
+              document.getElementById('photo-step-3').style.display = 'none';
               document.getElementById('photo-step-2').style.display = 'block';
               completeCheckin(activeCheckinIdx);
             });
+
           };
           img.src = ev.target.result;
         };
@@ -932,6 +965,8 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
       if (!lastFramedUrl) return;
       const a = document.createElement('a');
       a.href = lastFramedUrl; a.download = `omsk-spot-${activeCheckinIdx}.jpg`; a.click();
+      document.getElementById('photo-step-2').style.display = 'none';
+      document.getElementById('photo-step-3').style.display = 'block';
     }
     function openQrCheckin(idx) {
       activeCheckinIdx = parseInt(idx, 10);
