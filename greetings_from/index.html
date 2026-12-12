@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Привет из Омска</title>
+  <style>
+    /* === БЛОК 1: БАЗА И ФОН СТРАНИЦЫ === */
+    @font-face {
+      font-family: 'PostcardFont';
+      src: url('Civil Manuscript.ttf');
+      font-display: block;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 100%; min-height: 100vh; background-color: #18353d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .page-bg {
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 100%; aspect-ratio: 1080 / 1920; min-height: 100vh;
+      background: url('https://i.pinimg.com/1200x/6a/fd/8a/6afd8a154604bd0cd71954ecd62e8b4d.jpg') top center / 100% auto no-repeat;
+    }
+    .bottom-footer { width: 100%; height: 70px; background-color: #18353d; }
+
+    /* === БЛОК 2: СТИЛИ МЕНЮ И АДАПТАЦИЯ === */
+    .top-menu {
+      position: relative; width: 100%; height: 70px; background-color: #18353d;
+      display: flex; align-items: center; padding-right: 16px; z-index: 30;
+    }
+    .pin-box {
+      width: 70px; height: 70px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-phrase {
+      display: flex; align-items: center; gap: 8px; color: #ffffff;
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic;
+      font-size: 20px; font-weight: 700; letter-spacing: 0.4px; min-width: 0;
+    }
+    .brand-text { white-space: nowrap; }
+    .city-dropdown { position: relative; display: inline-block; }
+    .city-current {
+      background: transparent; border: none;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #ffffff; font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic; font-size: 19px; font-weight: 700;
+      padding: 2px 2px 3px 2px; cursor: pointer; outline: none;
+      white-space: nowrap; transition: border-color 0.2s;
+    }
+    .city-current:hover { border-bottom-color: #ffffff; }
+    .city-popover {
+      position: absolute; top: -10px; left: -14px; min-width: 190px;
+      background-color: #1f434d; border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px; padding: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      display: none; flex-direction: column; gap: 4px; z-index: 50;
+    }
+    .city-dropdown.open .city-popover { display: flex; }
+    .city-option {
+      background: transparent; border: none; color: #ffffff;
+      font-family: Georgia, 'Times New Roman', serif; font-style: italic;
+      font-size: 18px; font-weight: 700; text-align: left;
+      padding: 9px 14px; border-radius: 9px; cursor: pointer;
+      white-space: nowrap; transition: background-color 0.18s;
+    }
+    .city-option:hover { background-color: rgba(255, 255, 255, 0.14); }
+    .city-option.active { background-color: rgba(255, 255, 255, 0.22); }
+
+    .main-nav {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 20px;
+    }
+    .nav-link {
+      color: #ffffff; text-decoration: none; font-size: 15.5px; font-weight: 500;
+      padding-bottom: 3px; border-bottom: 2px solid transparent;
+      transition: border-color 0.2s; cursor: pointer; white-space: nowrap;
+    }
+    .nav-link:hover { border-bottom-color: #ffffff; }
+
+    .header-actions {
+      margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .id-btn, .burger-btn {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px; color: #ffffff;
+      display: flex; justify-content: center; align-items: center;
+      cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
+    }
+    .id-btn { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; }
+    .id-btn:hover, .burger-btn:hover {
+      background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5);
+    }
+    .burger-btn { display: none; flex-direction: column; gap: 5px; }
+    .burger-btn span {
+      display: block; width: 20px; height: 2px; background: #ffffff;
+      border-radius: 2px; transition: 0.25s;
+    }
+    .burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger-btn.open span:nth-child(2) { opacity: 0; }
+    .burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 1120px) {
+      .top-menu { padding-right: 12px; }
+      .pin-box { width: 52px; }
+      .brand-phrase { font-size: 17px; gap: 6px; }
+      .city-current { font-size: 16px; }
+      .burger-btn { display: flex; }
+      .main-nav {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        transform: none; background-color: #18353d;
+        flex-direction: column; align-items: flex-start;
+        padding: 12px 20px 18px; gap: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      }
+      .main-nav.open { display: flex; }
+    }
+    @media (max-width: 390px) {
+      .top-menu { padding-right: 8px; }
+      .pin-box { width: 38px; }
+      .brand-phrase { font-size: 15px; gap: 4px; }
+      .city-current { font-size: 14px; }
+      .header-actions { gap: 6px; }
+      .id-btn, .burger-btn { width: 38px; height: 38px; }
+      .id-btn { font-size: 13px; }
+    }
+    @media (max-width: 350px) {
+      .pin-box { width: 32px; }
+      .pin-box svg { width: 20px; height: 20px; }
+      .brand-phrase { font-size: 13.5px; gap: 3px; }
+      .city-current { font-size: 13px; }
+      .id-btn, .burger-btn { width: 35px; height: 35px; border-radius: 8px; }
+      .id-btn { font-size: 12px; }
+    }
+
+    /* === БЛОК 3: СЕТКА 3x6, КАРТОЧКИ И МОДАЛЬНЫЕ ОКНА === */
+    .postcard-grid {
+      flex: 1; width: 100%; display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      background: rgba(24, 53, 61, 0.38);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+    .grid-cell {
+      display: block; text-decoration: none;
+      background-color: transparent;
+      border: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .grid-cell.unlocked {
+      background-image: url('https://i.pinimg.com/1200x/6a/fd/8a/6afd8a154604bd0cd71954ecd62e8b4d.jpg');
+      background-repeat: no-repeat;
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; overflow-y: auto;
+      background: rgba(15, 34, 40, 0.85); display: none; justify-content: center;
+      align-items: flex-start; padding: 20px 16px 40px; z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-window {
+      background: #ffffff; color: #18353d; width: 100%; max-width: 550px;
+      min-height: calc(100vh - 60px); border-radius: 16px; padding: 28px 0 36px;
+      position: relative; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .modal-close {
+      position: fixed; top: 24px; right: 24px; width: 38px; height: 38px;
+      border-radius: 50%; border: none; background: #18353d; color: #ffffff;
+      font-size: 24px; line-height: 1; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); z-index: 110;
+    }
+    .modal-header-pad { padding: 0 25px 16px; }
+    .modal-window h2 { font-size: 22px; padding-right: 40px; }
+
+    .id-card-box {
+      margin: 12px 25px 0; padding: 28px 22px; background: #f8fafc;
+      border: 1.5px solid #e2e8f0; border-radius: 16px; text-align: center;
+    }
+    .id-code-title {
+      font-size: 24px; font-weight: 800; letter-spacing: 1px;
+      color: #18353d; margin-bottom: 18px; padding-right: 0 !important;
+    }
+    .qr-pulse-wrap {
+      display: inline-flex; flex-direction: column; align-items: center;
+      background: #ffffff; padding: 18px; border-radius: 18px;
+      border: 3px solid #18353d; animation: qrPulse 2s infinite;
+    }
+    @keyframes qrPulse {
+      0% { box-shadow: 0 0 0 0 rgba(24, 53, 61, 0.35); }
+      70% { box-shadow: 0 0 0 14px rgba(24, 53, 61, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(24, 53, 61, 0); }
+    }
+    #player-qrcode img, #player-qrcode canvas { display: block; margin: 0 auto; }
+    .qr-digits { margin-top: 10px; font-family: monospace; font-size: 14px; letter-spacing: 2px; color: #334155; font-weight: 700; }
+
+    /* Плашка прогресса прямо под QR-кодом */
+    .progress-pill {
+      display: inline-block; margin-top: 16px; padding: 8px 20px;
+      background: #18353d; color: #ffffff; border-radius: 20px;
+      font-size: 15px; font-weight: 700; letter-spacing: 0.4px;
+    }
+    .progress-pill b { color: #fbbf24; }
+
+    .id-instructions { margin-top: 22px; text-align: left; font-size: 14.5px; line-height: 1.6; color: #334155; }
+    .id-instructions p { margin-bottom: 10px; }
+    .id-tools-box { margin-top: 20px; padding-top: 18px; border-top: 1.5px dashed #cbd5e1; text-align: left; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tool-btn {
+      flex: 1; min-width: 130px; padding: 10px 14px; border-radius: 8px;
+      border: 1.5px solid #18353d; background: #ffffff; color: #18353d;
+      font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .tool-btn:hover { background: #eef2f5; }
+    .staff-panel { display: none; margin-top: 14px; padding: 16px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; }
+    .staff-panel.open { display: block; }
+
+    /* Новый дизайн карточек мест */
+    .place-item { padding: 22px 0 26px; border-top: 1px solid #e2e8f0; }
+    .place-title {
+      padding: 0 25px 12px; display: flex; align-items: center; gap: 10px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic; font-size: 16px; font-weight: 700; color: #18353d;
+    }
+    .place-num-circle {
+      width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
+      background-color: #ffffff;
+      border: 2.5px solid #18353d;
+      color: #18353d;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic; font-size: 14.5px; font-weight: 700;
+      line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 1px 0 0;
+    }
+    .place-photo-wrap { padding: 0 25px; }
+    .place-photo { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 12px; display: block; background: #e2e8f0; }
+    .place-desc { padding: 14px 25px 12px; font-size: 14.5px; line-height: 1.5; color: #334155; }
+    .place-hours { padding: 0 25px 16px; font-size: 13.5px; font-weight: 600; color: #18353d; }
+
+    /* Ряд квадратных кнопок с иконками */
+    .place-actions { padding: 0 25px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sq-btn {
+      width: 34px; height: 34px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background-color: #18353d; color: #ffffff; text-decoration: none;
+      border: none; border-radius: 8px; cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+    .sq-btn:hover { background-color: #244e5a; transform: translateY(-1px); }
+
+    /* Демо-чекбокс посещения */
+    .demo-check-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px; padding: 0 25px; font-size: 14px;
+      font-weight: 600; color: #18353d; cursor: pointer; user-select: none;
+    }
+    .demo-check-label input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: #18353d; cursor: pointer;
+    }
+    .demo-input { width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; margin: 8px 0; outline: none; }
+    .demo-input:focus { border-color: #18353d; }
+  </style>
+</head>
+
+  <!-- === БЛОК 4: HTML-РАЗМЕТКА СТРАНИЦЫ И МОДАЛЬНЫХ ОКОН === -->
+ <body>
+  <span style="font-family:'PostcardFont'; position:absolute; opacity:0; pointer-events:none;">Привет из Омска!</span>
+
+  <div class="page-bg">
+    <header class="top-menu">
+      <div class="pin-box">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+      </div>
+      <div class="brand-phrase">
+        <span class="brand-text">Привет из ...</span>
+        <div class="city-dropdown" id="city-dropdown">
+          <button type="button" class="city-current" id="city-current" onclick="toggleCityMenu(event)">Омска</button>
+          <div class="city-popover" id="city-popover">
+            <button type="button" class="city-option active" onclick="selectCity('Омска', this)">Омска</button>
+            <button type="button" class="city-option" onclick="selectCity('Москвы', this)">Москвы</button>
+            <button type="button" class="city-option" onclick="selectCity('Питера', this)">Питера</button>
+            <button type="button" class="city-option" onclick="selectCity('Сочи', this)">Сочи</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#" class="nav-link" onclick="openModal('modal-about'); return false;">О проекте</a>
+        <a href="#" class="nav-link" onclick="openModal('modal-rules'); return false;">Правила и призы</a>
+        <a href="#" class="nav-link" onclick="openModal('modal-places'); return false;">Стоит посетить</a>
+        <a href="#" class="nav-link" onclick="openModal('modal-partners'); return false;">Наши партнёры</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="id-btn" aria-label="Карта участника ID" onclick="openModal('modal-id')">ID</button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="postcard-grid" id="postcard-grid"></main>
+
+    <footer class="bottom-footer"></footer>
+  </div>
+
+  <!-- Модальное окно: О проекте -->
+  <div class="modal-overlay" id="modal-about" onclick="closeOnBg(event, 'modal-about')">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeModal('modal-about')">&times;</button>
+      <div class="modal-header-pad">
+        <h2>О проекте</h2>
+        <p style="margin-top:12px; line-height:1.55;">Интерактивный городской путеводитель и коллекционная открытка «Привет из Омска».</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Правила и призы -->
+  <div class="modal-overlay" id="modal-rules" onclick="closeOnBg(event, 'modal-rules')">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeModal('modal-rules')">&times;</button>
+      <div class="modal-header-pad">
+        <h2>Правила и призы</h2>
+        <p style="margin-top:12px; line-height:1.55;">Посещайте локации из списка «Стоит посетить», открывайте сектора открытки и участвуйте в розыгрыше призов от партнёров.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Стоит посетить -->
+  <div class="modal-overlay" id="modal-places" onclick="closeOnBg(event, 'modal-places')">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeModal('modal-places')">&times;</button>
+      <div class="modal-header-pad">
+        <h2>Ваш маршрут</h2>
+      </div>
+
+<!-- Карточка №1 -->
+<article class="place-item" id="place-1">
+  <h3 class="place-title"><span class="place-num-circle">1</span><span>Вокзал Омск-Пассажирский</span></h3>
+  <div class="place-photo-wrap"><img class="place-photo" src="card_01.jpg" alt="Вокзал Омск-Пассажирский" loading="lazy"></div>
+  <p class="place-desc"><br>
+К услугам пассажиров на вокзале имеются информационно-справочные услуги, зал комфорт, зал ожидания, камеры хранения, кассы дальнего следования, кассы пригородного сообщения, услуги носильщиков, переговорная комната, экспресс-доставка, гостиница, выдача справок, кафе и рестораны, wi-fi, санитарные комнаты, пеленальный стол, детская игровая площадка, заказ такси, душевые комнаты, помощь маломобильным пассажирам, банкоматы, велопарковка, зарядка мобильных устройств, услуга сезонного хранение личных вещей, поиск забытых вещей, линейный отдел полиции.<br></p>
+  <div class="place-hours">🕒 Все дни 00:00 до 24:00</div>
+  <div class="place-actions">
+    <a href="https://yandex.ru/maps/org/zheleznodorozhny_vokzal_omsk_passazhirskiy/1040267374/" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+    <a href="https://rzd.ru/" target="_blank" rel="noopener" class="sq-btn" title="Сайт"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+    <button type="button" class="sq-btn" title="Сделать фото" onclick="openPhotoCheckin('1')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <a href="tel:88007750000" class="sq-btn" title="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+</article>
+
+      <div id="places-list"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Наши партнёры -->
+  <div class="modal-overlay" id="modal-partners" onclick="closeOnBg(event, 'modal-partners')">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeModal('modal-partners')">&times;</button>
+      <div class="modal-header-pad">
+        <h2>Наши партнёры</h2>
+      </div>
+      <div id="partners-list"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: ID участника -->
+  <div class="modal-overlay" id="modal-id" onclick="closeOnBg(event, 'modal-id')">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeModal('modal-id')">&times;</button>
+      <div class="id-card-box">
+        <h2 class="id-code-title" id="player-id-title">Идентификатор: PG-000000</h2>
+        <div class="qr-pulse-wrap">
+          <div id="player-qrcode"></div>
+          <div class="qr-digits" id="qr-digits">PG-000000</div>
+        </div>
+        <div>
+          <span class="progress-pill" id="id-progress-text">Прогресс: <b>0/18</b></span>
+        </div>
+
+        <div class="id-instructions">
+          <p><b>Как использовать код для получения скидок:</b></p>
+          <p>1. При посещении заведения-партнёра откройте этот экран и покажите динамический QR-код сотруднику на кассе.</p>
+          <p>2. Сотрудник отсканирует код или сверит ваш персональный ID, чтобы применить скидку или комплимент.</p>
+          <p>3. Чем больше секторов открытки вы открыли, тем выше ваш статус и уровень привилегий.</p>
+        </div>
+
+        <div class="id-tools-box">
+          <div class="tools-row">
+            <button type="button" class="tool-btn" onclick="downloadKeyFile()">💾 Скачать ключ</button>
+            <button type="button" class="tool-btn" onclick="document.getElementById('key-upload').click()">📂 Загрузить ключ</button>
+            <button type="button" class="tool-btn" onclick="toggleStaffPanel()">🔐 Персонал</button>
+            <button type="button" class="tool-btn" onclick="resetDemoProgress()">🔄 Сбросить</button>
+            <input type="file" id="key-upload" accept=".key,.json" style="display:none" onchange="uploadKeyFile(event)">
+          </div>
+
+          <div class="staff-panel" id="staff-panel">
+            <div style="font-weight:700; margin-bottom:6px;">Проверка гостя сотрудником</div>
+            <input type="password" class="demo-input" id="staff-pin-input" placeholder="ПИН-код заведения (демо: 1234)">
+            <input type="text" class="demo-input" id="staff-id-input" placeholder="ID гостя (например, PG-123456)">
+            <button type="button" class="action-btn" style="width:100%; justify-content:center;" onclick="checkGuestStaff()">Проверить статус</button>
+            <div id="staff-check-result" style="margin-top:10px; font-size:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Фото на память -->
+  <div class="modal-overlay" id="modal-photo" onclick="closeOnBg(event, 'modal-photo')">
+    <div class="modal-window" style="min-height:auto; max-width:460px; margin-top:30px;">
+      <button class="modal-close" onclick="closeModal('modal-photo')">&times;</button>
+      <div class="modal-header-pad">
+        <h2 style="font-family:Georgia,'Times New Roman',serif; font-style:italic;">Фото на память</h2>
+
+        <!-- Экран 1: До съёмки -->
+        <div id="photo-step-1">
+          <p style="margin-top:10px; font-size:14.5px; line-height:1.55; color:#334155;">Если вы уже добрались до нужного места, включите GPS навигацию на своём телефоне и сделайте хотя бы один снимок для подтверждения своего нахождения в правильной точке маршрута. Этот кадр мы оформим в виде открытки, которую вы сможете либо скачать, либо поделиться ею в своих соцсетях.</p>
+          <div id="geo-status-badge" style="margin-top:10px; font-size:13px; font-weight:600; color:#18353d;"></div>
+          <input type="file" id="camera-file-input" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoCapture(event)">
+          <button type="button" class="action-btn" onclick="document.getElementById('camera-file-input').click()" style="width:100%; justify-content:center; margin-top:16px; padding:12px 18px; font-size:15px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Включить камеру</span>
+          </button>
+        </div>
+
+        <!-- Экран 2: После съёмки -->
+        <div id="photo-step-2" style="display:none;">
+          <div style="margin-top:8px; color:#15803d; font-size:15px; font-weight:700;">✓ Локация открыта</div>
+          <canvas id="framed-photo-canvas" style="width:100%; border-radius:12px; margin-top:14px; display:block; box-shadow:0 8px 24px rgba(0,0,0,0.18);"></canvas>
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <button type="button" class="action-btn" onclick="saveFramedPhoto()" style="flex:1; min-width:160px; justify-content:center; padding:11px 14px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать открытку</span>
+            </button>
+            <button type="button" class="action-btn" onclick="shareFramedPhoto()" style="flex:1; min-width:160px; justify-content:center; padding:11px 14px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Показать друзьям</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Модальное окно: Сканер QR-кода / чека -->
+  <div class="modal-overlay" id="modal-scanner" onclick="closeOnBg(event, 'modal-scanner')">
+    <div class="modal-window" style="min-height:auto; max-width:480px; margin-top:40px;">
+      <button class="modal-close" onclick="closeModal('modal-scanner')">&times;</button>
+      <div class="modal-header-pad">
+        <h2>Сканирование QR / чека</h2>
+        <p id="scan-spot-name" style="margin-top:6px; font-size:14px; font-weight:600; color:#475569;"></p>
+        <div id="qr-reader-box" style="width:100%; margin-top:12px; border-radius:12px; overflow:hidden; background:#0f172a;"></div>
+        <div id="scan-status-msg" style="margin-top:10px; font-size:13.5px; color:#d97706; font-weight:600;"></div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+          <input type="text" class="demo-input" id="manual-qr-input" placeholder="Или введите код с таблички / чека (демо: OMSK)">
+          <button type="button" class="action-btn" style="width:100%; justify-content:center;" onclick="confirmManualScan()">Подтвердить код</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+
+    /* === БЛОК 5: ДАННЫЕ ЛОКАЦИЙ И ПАРТНЁРОВ === */
+
+    const MAP_HOST = 'https://' + 'yandex.' + 'ru/maps/?text=Омск+';
+    const WIKI_API = 'https://' + 'ru.wikipedia.' + 'org/w/api.php?action=query&prop=pageimages&format=json&origin=*&pithumbsize=800&titles=';
+
+    const PLACES = [
+      ['Успенский кафедральный собор', 'Один из главных символов Омска на Соборной площади, воссозданный в 2007 году по историческим чертежам конца XIX века.', '+73812255377', 'Соборная площадь, 1', 'Успенский собор (Омск)'],
+      ['Омская крепость и Тобольские ворота', 'Историческое сердце города XVIII века на берегу Иртыша с сохранившимися кирпичными воротами, арсеналом и мастерскими.', '+73812957052', 'ул. Партизанская, 5А', 'Омская крепость'],
+      ['Любинский проспект (ул. Ленина)', 'Парадная купеческая улица конца XIX — начала XX века с доходными домами, музеями, кофейнями и скульптурами Любочки и Степаныча.', '+73812200047', 'ул. Ленина, 14', 'Любинский проспект'],
+      ['Тарские ворота', 'Воссозданные северные ворота второй Омской крепости, через которые проходил каторжный путь Фёдора Достоевского.', '+73812242968', 'ул. Спартаковская, 1А', 'Тарские ворота'],
+      ['Музей имени М. А. Врубеля', 'Крупнейший художественный музей Сибири в здании бывшего Генерал-губернаторского дворца с единственной за Уралом работой Врубеля.', '+73812200047', 'ул. Ленина, 23', 'Омский областной музей изобразительных искусств имени М. А. Врубеля'],
+      ['Омский академический театр драмы', 'Старейший драматический театр Сибири в роскошном здании 1905 года с барельефами и колоннадой.', '+73812244042', 'ул. Ленина, 8А', 'Омский академический театр драмы'],
+      ['Литературный музей им. Ф. М. Достоевского', 'Расположен в бывшем доме коменданта крепости, где писатель бывал после освобождения из Омского острога.', '+73812242968', 'ул. Достоевского, 1', 'Омский государственный литературный музей имени Ф. М. Достоевского'],
+      ['Иртышская набережная', 'Живописный променад вдоль Иртыша протяжённостью более 4 километров с лучшими видами на речные закаты и Ленинградский мост.', '+73812787878', 'Иртышская набережная', 'Иртышская набережная (Омск)'],
+      ['Парк «Зелёный остров»', 'Большая парковая зона на берегу Иртыша с аллеями, лодочной станцией, смотровыми площадками и колесом обозрения.', '+73812211411', 'ул. Старозагородная Роща, 10', 'Зелёный остров (Омск)'],
+      ['Советский парк культуры и отдыха', 'Главный парк Нефтяников на высоком берегу Иртыша со спусками к воде, сосновым бором и панорамой на левый берег.', '+73812670709', 'ул. Андрианова, 3', 'Советский парк (Омск)'],
+      ['Музейный комплекс воинской славы омичей', 'Экспозиция военной истории и выставка боевой техники под открытым небом в центре города.', '+73812238550', 'ул. Таубе, 7', 'Омский государственный историко-краеведческий музей'],
+      ['Омский историко-краеведческий музей', 'Один из старейших музеев Сибири с коллекциями этнографии, археологии и природы Омского Прииртышья.', '+73812314747', 'ул. Ленина, 23А', 'Омский государственный историко-краеведческий музей'],
+      ['Никольский Казачий собор', 'Старейший сохранившийся каменный храм Омска (1833–1840 гг.), хранивший знаменитое знамя Ермака.', '+73812318508', 'ул. Ленина, 27', 'Никольский Казачий собор (Омск)'],
+      ['Музей «Искусство Омска»', 'Современное выставочное пространство на территории Омской крепости с коллекциями омских художников и фотографов.', '+73812957375', 'ул. Партизанская, 5А лит. М', 'Искусство Омска'],
+      ['Пожарная каланча', 'Архитектурная доминанта старого Омска начала XX века на улице Интернациональной с панорамой на центр города.', '+73812241515', 'ул. Интернациональная, 41', 'Пожарная каланча (Омск)'],
+      ['Парк Победы и Мемориальный комплекс', 'Мемориальный лесопарк на левом берегу Иртыша с озёрами, часовней и Вечным огнём.', '+73812752200', 'ул. Суворова, 110', 'Парк имени 30-летия Победы (Омск)'],
+      ['Дендрологический сад им. Г. И. Гензе', 'Уникальный памятник природы в черте города с коллекцией редких хвойных и лиственных деревьев со всего мира.', '+73812241634', 'ул. Красный Путь, 86', 'Омский дендрологический сад'],
+      ['Большереченский зоопарк', 'Единственный в России сельский зоопарк, расположенный в живописной пойме Иртыша и речки Большой.', '+73816921796', 'ул. Красный Путь, 86', 'Большереченский зоопарк']
+    ];
+
+    const PARTNERS = [
+      ['Кофейня «Сибирский Брю»', 'Спешелти-кофейня в центре Омска с авторскими напитками на сибирских травах и свежей выпечкой. Скидка 15% по карте участника.', 'https://' + 'example.' + 'com', 'https://' + 'vk.' + 'com'],
+      ['Гастробар «Иртыш и Тайга»', 'Современная локальная кухня: пельмени с дичью, строганина и десерты из таёжных ягод. Комплимент к ужину при предъявлении ID.', 'https://' + 'example.' + 'com', 'https://' + 'vk.' + 'com'],
+      ['Сувенирная лавка «Омский Характер»', 'Локальный мерч, открытки омских иллюстраторов, значки и подарки с душой Сибири. Скидка 10% на весь ассортимент.', 'https://' + 'example.' + 'com', 'https://' + 'vk.' + 'com'],
+      ['Экскурсионное бюро «Пешком по Омску»', 'Авторские прогулки по купеческому центру, Омской крепости и закрытым дворикам. Бесплатный аудиогид участникам квеста.', 'https://' + 'example.' + 'com', 'https://' + 'vk.' + 'com'],
+      ['Ресторан-пивоварня «Купеческий Двор»', 'Уютный семейный ресторан в историческом особняке на Любинском проспекте. Фирменный напиток в подарок.', 'https://' + 'example.' + 'com', 'https://' + 'vk.' + 'com']
+    ];
+
+
+    /* === БЛОК 6: ЛОГИКА РЕНДЕРА И УПРАВЛЕНИЯ === */
+    function safeGet(k, def) { try { return localStorage.getItem(k) || def; } catch (e) { return def; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    let openedSectors = [];
+    try { openedSectors = JSON.parse(safeGet('omsk_opened_sectors', '[]')); } catch (e) { openedSectors = []; }
+
+    function initPlayerId() {
+      let pid = safeGet('omsk_player_id', '');
+      if (!pid) {
+        pid = 'PG-' + Math.floor(100000 + Math.random() * 900000);
+        safeSet('omsk_player_id', pid);
+      }
+      document.getElementById('player-id-title').textContent = 'Идентификатор: ' + pid;
+      document.getElementById('qr-digits').textContent = pid;
+      renderQRCode(pid);
+    }
+
+    function renderQRCode(text) {
+      const box = document.getElementById('player-qrcode');
+      box.innerHTML = '';
+      if (window.QRCode) {
+        new QRCode(box, { text: text, width: 170, height: 170, colorDark: '#18353d', colorLight: '#ffffff' });
+      } else {
+        const s = document.createElement('script');
+        s.src = 'https://' + 'cdnjs.cloudflare.' + 'com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+        s.onload = () => { box.innerHTML = ''; new QRCode(box, { text: text, width: 170, height: 170, colorDark: '#18353d', colorLight: '#ffffff' }); };
+        document.head.appendChild(s);
+      }
+    }
+    initPlayerId();
+
+    function toggleCityMenu(e) { e.stopPropagation(); document.getElementById('city-dropdown').classList.toggle('open'); }
+    function selectCity(name, btn) {
+      document.getElementById('city-current').textContent = name;
+      document.querySelectorAll('.city-option').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('city-dropdown').classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('city-dropdown');
+      if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+    });
+
+    const ICON_PIN = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+    const ICON_WEB = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+    const ICON_CAM = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+    const ICON_SCAN = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>`;
+    const ICON_PHONE = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+    const ICON_AUDIO = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    const ICON_SOCIAL = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+
+    const grid = document.getElementById('postcard-grid');
+    const list = document.getElementById('places-list');
+    const partnersList = document.getElementById('partners-list');
+
+    function syncUnlockedCells() {
+      const bg = document.querySelector('.page-bg');
+      if (!bg) return;
+      const bgW = bg.offsetWidth;
+      document.querySelectorAll('.grid-cell').forEach(cell => {
+        cell.style.backgroundSize = `${bgW}px auto`;
+        cell.style.backgroundPosition = `-${cell.offsetLeft}px -${cell.offsetTop}px`;
+      });
+    }
+    window.addEventListener('resize', syncUnlockedCells);
+    window.addEventListener('load', syncUnlockedCells);
+
+    function markCardOpenedUI(num) {
+      let box = document.getElementById(`checkin-box-${num}`);
+      if (!box) {
+        const card = document.getElementById(`place-${num}`);
+        if (card) {
+          box = document.createElement('div');
+          box.id = `checkin-box-${num}`;
+          box.className = 'demo-check-label';
+          card.appendChild(box);
+        }
+      }
+      if (box) box.innerHTML = `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`;
+    }
+
+    function updateProgressUI() {
+      document.getElementById('id-progress-text').innerHTML = `Прогресс: <b>${openedSectors.length}/${PLACES.length}</b>`;
+      document.querySelectorAll('.grid-cell').forEach((cell, idx) => {
+        cell.classList.toggle('unlocked', openedSectors.includes(idx + 1));
+      });
+      openedSectors.forEach(num => markCardOpenedUI(num));
+      syncUnlockedCells();
+    }
+
+    function toggleDemoPlace(idx, checked) {
+      if (checked && !openedSectors.includes(idx)) {
+        openedSectors.push(idx);
+        safeSet('omsk_opened_sectors', JSON.stringify(openedSectors));
+      }
+      updateProgressUI();
+      const box = document.getElementById(`checkin-box-${idx}`);
+      if (box && checked) {
+        box.innerHTML = `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`;
+      }
+    }
+
+    function resetDemoProgress() {
+      openedSectors = [];
+      try { localStorage.removeItem('omsk_opened_sectors'); } catch (e) {}
+      updateProgressUI();
+      PLACES.forEach((p, i) => {
+        const idx = i + 1;
+        const box = document.getElementById(`checkin-box-${idx}`);
+        if (box) {
+          box.innerHTML = `<input type="checkbox" class="demo-place-cb" aria-label="Отметить посещение" onchange="toggleDemoPlace(${idx}, this.checked)">`;
+        }
+      });
+    }
+
+    PLACES.forEach((p, i) => {
+      const idx = i + 1;
+      const isOpened = openedSectors.includes(idx);
+      const cell = document.createElement('a');
+      cell.href = `#place-${idx}`;
+      cell.className = 'grid-cell' + (isOpened ? ' unlocked' : '');
+      cell.setAttribute('aria-label', p[0]);
+      cell.onclick = (e) => { e.preventDefault(); openPlaceAnchor(`place-${idx}`); };
+      grid.appendChild(cell);
+
+      const siteUrl = 'https://' + 'yandex.' + 'ru/search/?text=' + encodeURIComponent('Омск ' + p[0]);
+      const item = document.createElement('article');
+      item.className = 'place-item';
+      item.id = `place-${idx}`;
+      item.innerHTML = `
+        <h3 class="place-title"><span class="place-num-circle">${idx}</span><span>${p[0]}</span></h3>
+        <div class="place-photo-wrap"><img class="place-photo" id="photo-${idx}" src="postcard.jpg" alt="${p[0]}" loading="lazy"></div>
+        <p class="place-desc">${p[1]}</p>
+        <div class="place-actions">
+          <a href="${MAP_HOST}${encodeURIComponent(p[3])}" target="_blank" rel="noopener" class="sq-btn" title="Открыть на карте">${ICON_PIN}</a>
+          <a href="${siteUrl}" target="_blank" rel="noopener" class="sq-btn" title="Сайт">${ICON_WEB}</a>
+          <button type="button" class="sq-btn" title="Сделать фото на точке" onclick="alert('Демо: камера для фото-чек-ина')">${ICON_CAM}</button>
+        </div>
+        <div id="checkin-box-${idx}" class="demo-check-label">
+          ${isOpened
+            ? `<span style="color:#15803d; font-weight:700;">✓ Локация открыта</span>`
+            : `<input type="checkbox" class="demo-place-cb" aria-label="Отметить посещение" onchange="toggleDemoPlace(${idx}, this.checked)">`}
+        </div>
+      `;
+      list.appendChild(item);
+
+      fetch(WIKI_API + encodeURIComponent(p[4])).then(r => r.json()).then(data => {
+        const pages = data.query && data.query.pages;
+        const page = pages && Object.values(pages)[0];
+        if (page && page.thumbnail && page.thumbnail.source) document.getElementById(`photo-${idx}`).src = page.thumbnail.source;
+      }).catch(() => {});
+    });
+
+    PARTNERS.forEach((pt, i) => {
+      const item = document.createElement('article');
+      item.className = 'place-item';
+      item.innerHTML = `
+        <h3 class="place-title"><span class="place-num-circle">${i + 1}</span><span>${pt[0]}</span></h3>
+        <div class="place-photo-wrap"><img class="place-photo" src="postcard.jpg" alt="${pt[0]}" loading="lazy"></div>
+        <p class="place-desc">${pt[1]}</p>
+        <div class="place-actions">
+          <a href="${MAP_HOST}${encodeURIComponent(pt[0])}" target="_blank" rel="noopener" class="sq-btn" title="На карте">${ICON_PIN}</a>
+          <a href="${pt[2]}" target="_blank" rel="noopener" class="sq-btn" title="Сайт">${ICON_WEB}</a>
+          <a href="${pt[3]}" target="_blank" rel="noopener" class="sq-btn" title="Соцсети">${ICON_SOCIAL}</a>
+          <a href="tel:+73812000000" class="sq-btn" title="Позвонить">${ICON_PHONE}</a>
+        </div>
+      `;
+      partnersList.appendChild(item);
+    });
+
+    updateProgressUI();
+
+    function downloadKeyFile() {
+      const data = JSON.stringify({ pid: safeGet('omsk_player_id', ''), opened: openedSectors });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = 'player.key'; a.click();
+    }
+    function uploadKeyFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const d = JSON.parse(ev.target.result);
+        if (d.pid) safeSet('omsk_player_id', d.pid);
+        if (Array.isArray(d.opened)) { openedSectors = d.opened; safeSet('omsk_opened_sectors', JSON.stringify(openedSectors)); }
+        initPlayerId(); updateProgressUI(); alert('Ключ участника восстановлен!');
+      };
+      r.readAsText(f);
+    }
+    function toggleStaffPanel() { document.getElementById('staff-panel').classList.toggle('open'); }
+    function checkGuestStaff() {
+      const pin = document.getElementById('staff-pin-input').value;
+      const gid = document.getElementById('staff-id-input').value.trim().toUpperCase();
+      const out = document.getElementById('staff-check-result');
+      if (pin !== '1234') { out.innerHTML = '<span style="color:#dc2626;">Неверный ПИН-код (демо: 1234)</span>'; return; }
+      out.innerHTML = `<div style="padding:10px;background:#dcfce7;border-radius:8px;color:#166534;"><b>✓ Гость ${gid || safeGet('omsk_player_id', '')} подтверждён!</b><br>Открыто локаций: ${openedSectors.length} из 18</div>`;
+    }
+function toggleMenu() { document.getElementById('burger-btn').classList.toggle('open'); document.getElementById('main-nav').classList.toggle('open'); }
+function openModal(id) {
+document.getElementById('burger-btn').classList.remove('open');
+document.getElementById('main-nav').classList.remove('open');
+document.getElementById(id).classList.add('open');
+}
+function openPlaceAnchor(anchorId) {
+openModal('modal-places');
+setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+    let activeCheckinIdx = null;
+    let lastFramedUrl = null;
+    let qrScannerInstance = null;
+    function completeCheckin(idx) {
+      const num = parseInt(idx, 10);
+      if (!num) return;
+      if (!openedSectors.includes(num)) {
+        openedSectors.push(num);
+        safeSet('omsk_opened_sectors', JSON.stringify(openedSectors));
+      }
+      updateProgressUI();
+    }
+
+    function openPhotoCheckin(idx) {
+      activeCheckinIdx = parseInt(idx, 10);
+      document.getElementById('photo-step-1').style.display = 'block';
+      document.getElementById('photo-step-2').style.display = 'none';
+      document.getElementById('camera-file-input').value = '';
+      document.getElementById('geo-status-badge').textContent = '';
+      openModal('modal-photo');
+    }
+
+    function shareFramedPhoto() {
+      const c = document.getElementById('framed-photo-canvas');
+      c.toBlob(async (blob) => {
+        if (!blob) return saveFramedPhoto();
+        const file = new File([blob], `omsk-spot-${activeCheckinIdx}.jpg`, { type: 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Привет из Омска!',
+              text: 'Моя открытка из путешествия по Омску!'
+            });
+          } catch (e) {}
+        } else {
+          saveFramedPhoto();
+          alert('Открытка сохранена в загрузки — теперь её можно отправить в любой мессенджер или соцсеть!');
+        }
+      }, 'image/jpeg', 0.95);
+    }
+
+    function drawDecorQrBadge(ctx, W, H, onReady) {
+      const qrLink = 'https://ru.wikipedia.org/wiki/%D0%9E%D0%BC%D1%81%D0%BA';
+      const boxSize = 160, qrSize = 136;
+      const bx = W - 95 - boxSize, by = H - 95 - boxSize;
+      const paintBadge = (qrCanvas) => {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 12;
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx, by, boxSize, boxSize, 14); ctx.fill();
+        ctx.restore();
+        if (qrCanvas) ctx.drawImage(qrCanvas, bx + 12, by + 12, qrSize, qrSize);
+
+        const cx = bx + boxSize / 2, cy = by + boxSize / 2;
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#18353d'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save();
+        ctx.translate(cx - 12, cy - 12);
+        ctx.strokeStyle = '#18353d'; ctx.fillStyle = '#18353d'; ctx.lineWidth = 2.2;
+        ctx.stroke(new Path2D('M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z'));
+        ctx.beginPath(); ctx.arc(12, 10, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        onReady();
+      };
+
+      const buildQr = () => {
+        const tmp = document.createElement('div');
+        new QRCode(tmp, { text: qrLink, width: qrSize, height: qrSize, colorDark: '#18353d', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+        setTimeout(() => paintBadge(tmp.querySelector('canvas')), 30);
+      };
+
+      if (window.QRCode) buildQr();
+      else {
+        const s = document.createElement('script');
+        s.src = 'https://' + 'cdnjs.cloudflare.' + 'com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+        s.onload = buildQr; s.onerror = () => paintBadge(null);
+        document.head.appendChild(s);
+      }
+    }
+
+    function handlePhotoCapture(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const geoBadge = document.getElementById('geo-status-badge');
+      geoBadge.textContent = '📡 Проверка геопозиции...';
+
+      const finishRender = (geoNote) => {
+        geoBadge.textContent = geoNote;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = async () => {
+            try { await document.fonts.ready; } catch (err) {}
+            const W = 900, H = 1200;
+            const c = document.getElementById('framed-photo-canvas');
+            c.width = W; c.height = H;
+            const ctx = c.getContext('2d');
+
+            const scale = Math.max(W / img.width, H / img.height) * 1.02;
+            const drawW = img.width * scale, drawH = img.height * scale;
+            ctx.drawImage(img, (W - drawW) / 2, (H - drawH) / 2, drawW, drawH);
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10;
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.strokeRect(26, 26, W - 52, H - 52);
+            ctx.lineWidth = 2; ctx.strokeRect(38, 38, W - 76, H - 76);
+
+            ctx.translate(80, 300); ctx.rotate(-23 * Math.PI / 180);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = "74px 'PostcardFont', Georgia, serif";
+            ctx.fillText('Привет из Омска!', 0, 0);
+            ctx.restore();
+
+            drawDecorQrBadge(ctx, W, H, () => {
+              lastFramedUrl = c.toDataURL('image/jpeg', 0.95);
+              document.getElementById('photo-step-1').style.display = 'none';
+              document.getElementById('photo-step-2').style.display = 'block';
+              completeCheckin(activeCheckinIdx);
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => finishRender(`📍 GPS подтверждён (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`),
+          () => finishRender('📍 Демо-режим: снимок принят'),
+          { enableHighAccuracy: true, timeout: 4000 }
+        );
+      } else {
+        finishRender('📍 Демо-режим: снимок принят');
+      }
+    }
+
+    function saveFramedPhoto() {
+      if (!lastFramedUrl) return;
+      const a = document.createElement('a');
+      a.href = lastFramedUrl; a.download = `omsk-spot-${activeCheckinIdx}.jpg`; a.click();
+    }
+
+    function openQrCheckin(idx) {
+      activeCheckinIdx = parseInt(idx, 10);
+      const titleEl = document.querySelector(`#place-${activeCheckinIdx} .place-title span:last-child`);
+      document.getElementById('scan-spot-name').textContent = titleEl ? titleEl.textContent : `Локация №${activeCheckinIdx}`;
+      document.getElementById('scan-status-msg').textContent = 'Запуск камеры...';
+      document.getElementById('manual-qr-input').value = '';
+      openModal('modal-scanner');
+
+      const startScan = () => {
+        qrScannerInstance = new Html5Qrcode('qr-reader-box');
+        qrScannerInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (decoded) => {
+          stopQrScanner();
+          completeCheckin(activeCheckinIdx);
+          closeModal('modal-scanner');
+          alert(`Код подтверждён (${decoded})! Сектор №${activeCheckinIdx} открыт.`);
+        }).then(() => {
+          document.getElementById('scan-status-msg').textContent = 'Наведите камеру на QR-код таблички или чека';
+        }).catch(() => {
+          document.getElementById('scan-status-msg').textContent = 'Камера недоступна (нужен HTTPS). Используйте ввод кода ниже.';
+        });
+      };
+
+      if (window.Html5Qrcode) { startScan(); }
+      else {
+        const s = document.createElement('script');
+        s.src = 'https://' + 'unpkg.' + 'com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+        s.onload = startScan;
+        s.onerror = () => { document.getElementById('scan-status-msg').textContent = 'Нет сети для сканера. Введите код вручную ниже.'; };
+        document.head.appendChild(s);
+      }
+    }
+
+    function stopQrScanner() {
+      if (qrScannerInstance) { try { qrScannerInstance.stop(); } catch (e) {} qrScannerInstance = null; }
+    }
+
+    function confirmManualScan() {
+      const val = document.getElementById('manual-qr-input').value.trim();
+      if (!val) return alert('Введите код с таблички или чека');
+      stopQrScanner();
+      completeCheckin(activeCheckinIdx);
+      closeModal('modal-scanner');
+      alert(`Код принят! Сектор №${activeCheckinIdx} открыт.`);
+    }
+
+    function closeModal(id) {
+      if (id === 'modal-scanner') stopQrScanner();
+      document.getElementById(id).classList.remove('open');
+    }
+    function closeOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        stopQrScanner();
+        document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+        document.getElementById('burger-btn').classList.remove('open');
+        document.getElementById('main-nav').classList.remove('open');
+        document.getElementById('city-dropdown').classList.remove('open');
+      }
+    });
+  </script>
+
+</body>
+</html>
+
