@@ -819,7 +819,8 @@
 
 
     /* === БЛОК 6: ЛОГИКА РЕНДЕРА И УПРАВЛЕНИЯ === */
-    const API_URL = 'https://' + 'script.google.' + 'com/macros/s/AKfycbxnkzqX_7bNQL9yoaOBjRQTdJVn0aTc_PJwyF_BjT7wiW8Yoof18IXVxhhrYg6vwKUd/exec';
+    const API_ID = 'AKfycbzaLLLXoZq7L2EYk-VtyRlUTD2QQTmGXA1cxjO9tFSwbf_pqcOG34_Ofu1qjiC-sYcxOw';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzaLLLXoZq7L2EYk-VtyRlUTD2QQTmGXA1cxjO9tFSwbf_pqcOG34_Ofu1qjiC-sYcxOw/exec';
 
     // Правила проверки для каждой карточки (1..18)
     const CHECKIN_RULES = {
@@ -838,20 +839,21 @@
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    function sendCheckinToSheet(spotNum, method, proofData) {
+    function sendCheckinToSheet(spotNum, method, proofData, fp = '') {
       const payload = {
         action: 'checkin',
         playerId: safeGet('omsk_player_id', ''),
         spot: spotNum,
         method: method,
         proof: proofData,
+        fp: fp,
         timestamp: new Date().toISOString()
       };
-      fetch(API_URL, {
+      return fetch(API_URL, {
         method: 'POST',
-        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
-      }).catch(() => {});
+      }).then(r => r.json()).catch(() => ({ status: 'offline' }));
     }
 
     let openedSectors = [];
@@ -867,6 +869,12 @@
       document.getElementById('player-id-title').textContent = pid;
       document.getElementById('qr-digits').textContent = pid;
       renderQRCode(pid);
+
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'register', playerId: pid })
+      }).catch(() => {});
     }
 
     function getPlayerStatus(count) {
@@ -1033,14 +1041,30 @@
       r.readAsText(f);
     }
     function toggleStaffPanel() { document.getElementById('staff-panel').classList.toggle('open'); }
-    function checkGuestStaff() {
-      const pin = document.getElementById('staff-pin-input').value;
-      const gid = document.getElementById('staff-id-input').value.trim().toUpperCase();
+    async function checkGuestStaff() {
+      const pin = document.getElementById('staff-pin-input').value.trim();
+      let gid = document.getElementById('staff-id-input').value.trim().toUpperCase();
+      if (gid && !gid.startsWith('ID-')) gid = 'ID-' + gid;
       const out = document.getElementById('staff-check-result');
-      if (pin !== '1234') { out.innerHTML = '<span style="color:#dc2626;">Неверный ПИН-код (демо: 1234)</span>'; return; }
-      const cnt = openedSectors.length;
-      out.innerHTML = `<div style="padding:10px;background:#dcfce7;border-radius:8px;color:#166534;"><b>✓ Статус подтверждён.</b><br>Игроком открыто <b>${cnt} из 18</b> возможных локаций (${getPlayerStatus(cnt)}).</div>`;
+      if (!gid) { out.innerHTML = '<span style="color:#dc2626;">Введите ID гостя</span>'; return; }
+      out.innerHTML = '⏳ Проверка в базе...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verify_staff', pin: pin, playerId: gid })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          out.innerHTML = `<div style="padding:10px;background:#dcfce7;border-radius:8px;color:#166534;"><b>✓ Статус подтверждён (${data.playerId}).</b><br>Игроком открыто <b>${data.count} из 18</b> возможных локаций (${data.statusText}).</div>`;
+        } else {
+          out.innerHTML = `<span style="color:#dc2626;">❌ ${data.message}</span>`;
+        }
+      } catch (e) {
+        out.innerHTML = '<span style="color:#dc2626;">Ошибка связи с таблицей</span>';
+      }
     }
+
 function toggleMenu() { document.getElementById('burger-btn').classList.toggle('open'); document.getElementById('main-nav').classList.toggle('open'); }
 function openModal(id) {
 document.getElementById('burger-btn').classList.remove('open');
@@ -1260,14 +1284,9 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
         return { ok: true, proof: `fn=${fn}&fp=${fp}&t=${t}&s=${s}`, fp: fp };
       };
 
-        usedReceipts.push(fp);
-        safeSet('omsk_used_receipts', JSON.stringify(usedReceipts));
-        return { ok: true, proof: `fn=${fn}&fp=${fp}&t=${t}` };
-      };
-
       const run = () => {
         qrScannerInstance = new Html5Qrcode('qr-reader-box');
-        qrScannerInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (decoded) => {
+        qrScannerInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, async (decoded) => {
           const res = validateReceipt(decoded);
           if (!res.ok) {
             status.style.color = '#dc2626';
@@ -1275,10 +1294,23 @@ setTimeout(() => { const t = document.getElementById(anchorId); if (t) t.scrollI
             return;
           }
           stopQrScanner();
-          sendCheckinToSheet(activeCheckinIdx, 'receipt_qr', res.proof);
+          status.style.color = '#18353d';
+          status.textContent = '⏳ Проверка чека в базе...';
+          const serverRes = await sendCheckinToSheet(activeCheckinIdx, 'receipt_qr', res.proof, res.fp);
+          if (serverRes && serverRes.status === 'error') {
+            status.style.color = '#dc2626';
+            status.textContent = '❌ ' + serverRes.message;
+            btn.style.display = 'flex';
+            return;
+          }
+          const usedReceipts = JSON.parse(safeGet('omsk_used_receipts', '[]'));
+          usedReceipts.push(res.fp);
+          safeSet('omsk_used_receipts', JSON.stringify(usedReceipts));
           completeCheckin(activeCheckinIdx);
           closeModal('modal-scanner');
-        }).then(() => {
+        })
+
+        .then(() => {
           status.style.color = '#18353d';
           status.textContent = 'Наведите камеру на QR-код кассового чека';
         }).catch(() => {
